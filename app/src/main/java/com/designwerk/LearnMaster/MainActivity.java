@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+
         // Rückseite der Karte
         buttonFlipCard2.setOnClickListener(new View.OnClickListener() {
             @Override
