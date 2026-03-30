@@ -4,10 +4,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.animation.AnimatorInflater;
 import android.animation.AnimatorSet;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -17,6 +19,9 @@ public class MainActivity extends AppCompatActivity {
 
     Button buttonFlipCard;
     Button buttonFlipCard2;
+
+    ImageButton btnBackToMenu;
+    ImageButton btnBackToMenuFront;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,10 +36,31 @@ public class MainActivity extends AppCompatActivity {
         buttonFlipCard = findViewById(R.id.button1);
         buttonFlipCard2 = findViewById(R.id.button2);
 
+        btnBackToMenu = findViewById(R.id.btn_back_to_menu);
+        btnBackToMenuFront = findViewById(R.id.btn_back_to_menu_front);
+
         // macht den Abstand der cam größer, die Perspektivischeverzerrung realistischer (diestance sieh View klasse vieleicht mit brennweite Brennweite zu vergleichen)
         float scale = this.getResources().getDisplayMetrics().density;
         cardLayotFront.setCameraDistance(8000 * scale);
         cardLayot2Back.setCameraDistance(8000 * scale);
+
+        btnBackToMenu.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, MenuActivity.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+
+        btnBackToMenuFront.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, MenuActivity.class);
+                startActivity(intent);
+                finish();
+            }
+        });
 
         // Forderseite der Karte
         buttonFlipCard.setOnClickListener(new View.OnClickListener() {
@@ -83,4 +109,6 @@ public class MainActivity extends AppCompatActivity {
         cardAnimator2.setTarget(cardLayotFront);
         cardAnimator2.start();
     }
+
+
 }
